@@ -178,13 +178,7 @@ main > section {
   grid-template-columns: 1fr;
   gap: 24px;
 }
-@media (min-width: 600px) {
-  .track-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (min-width: 900px) {
-  .track-grid { grid-template-columns: repeat(4, 1fr); }
-}
- 
+
 /* L2: Schedule rows            My choice: Flexbox */
 .schedule-list li {
   display: flex;
@@ -200,9 +194,7 @@ main > section {
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
-@media (min-width: 900px) {
-  .winners-grid { grid-template-columns: repeat(3, 1fr); }
-}
+
 /* L4: Sponsor row              My choice: Flexbox */
 .sponsor-row {
   display: flex;
@@ -223,29 +215,81 @@ img {
 }
 
 /* M2: Track cards, mobile-first */
-
+@media (min-width: 600px) {
+  .track-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .track-grid { grid-template-columns: repeat(4, 1fr); }
+}
 
 /* M3: Gallery, mobile-first */
-
+@media (min-width: 900px) {
+  .winners-grid { grid-template-columns: repeat(3, 1fr); }
+}
 
 /* ==========================================================
    PART 3: NAVIGATION
    ========================================================== */
 
 /* N1: Header bar */
-
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+}
 
 /* N2: Menu links */
+.main-nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
 
-
+.main-nav a {
+  display: block;
+  padding: 12px 16px;
+  border: 1px solid #4A5F8C;
+}
 /* N3: Current page */
-
+.main-nav .current {
+  background-color: #CADCFC;
+  color: #1F3864;
+}
 
 /* N4: Hide the menu until it's opened (JavaScript goes in js/nav.js) */
+.main-nav {
+  display: none;
+}
 
+.main-nav.open {
+  display:block
+}
 
 /* N5: Desktop navigation */
-
+@media (min-width: 900px) {
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 16px;
+  }
+  .nav-toggle {
+    display: none;
+  }
+  .main-nav {
+    display: block;
+  }
+  .main-nav ul {
+    display: flex;
+    gap: 8px;
+  }
+  .main-nav a {
+    border-top: 0;
+    padding: 8px 14px;
+    border-radius: 6px;
+  }
+}
 
 /* ==========================================================
    STRETCH (only after everything above is done and pushed)
